@@ -5,7 +5,7 @@
 /** White card with a title. */
 export function Card({ title, subtitle, action, children, className = '' }) {
   return (
-    <section className={`rounded-xl border border-line bg-surface p-4 sm:p-5 ${className}`}>
+    <section className={`min-w-0 rounded-xl border border-line bg-surface p-4 sm:p-5 ${className}`}>
       {(title || action) && (
         <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
           <div>
@@ -78,7 +78,7 @@ export function Badge({ children, tone = 'neutral', title }) {
 /** Big number tile. */
 export function Stat({ label, value, note }) {
   return (
-    <div className="rounded-xl border border-line bg-surface p-4">
+    <div className="min-w-0 rounded-xl border border-line bg-surface p-4">
       <p className="text-sm text-ink-2">{label}</p>
       <p className="mt-1 text-2xl font-semibold">{value}</p>
       {note && <p className="mt-1 text-xs text-muted">{note}</p>}

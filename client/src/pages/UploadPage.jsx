@@ -27,7 +27,7 @@ export default function UploadPage() {
   const subjectsForUni = subjects.filter((s) => s.university === university);
   const selected = subject?.university === university ? subject : subjectsForUni[0];
 
-  const papers = useApi(() => (selected ? api.papers(selected) : Promise.resolve([])), [selected?.university, selected?.subjectCode]);
+  const papers = useApi(() => (selected ? api.papers(selected) : new Promise(() => {})), [selected?.university, selected?.subjectCode]);
 
   async function handleSubmit(e) {
     e.preventDefault();
