@@ -13,7 +13,7 @@
         { "id": "adt", "name": "Abstract Data Types", "keywords": ["abstract data type", "adt", "data structure classification", "linear and non-linear", "linear and non linear", "primitive and non-primitive"] },
         { "id": "array-address", "name": "Array Address Calculation (Row/Column Major)", "keywords": ["row major", "column major", "row-major", "column-major", "base address", "address of element", "index formula"] },
         { "id": "sparse-matrix", "name": "Sparse Matrices", "keywords": ["sparse matrix", "sparse matrices", "triplet"] },
-        { "id": "singly-linked-list", "name": "Singly Linked List", "keywords": ["singly linked list", "single linked list", "linked list", "insert a node", "delete a node", "reverse a linked list"] },
+        { "id": "singly-linked-list", "name": "Singly Linked List", "keywords": ["singly linked list", "single linked list", "linked list", "reverse a linked list"] },
         { "id": "doubly-circular-list", "name": "Doubly & Circular Linked Lists", "keywords": ["doubly linked", "circular linked", "circular list", "two way list", "header linked"] },
         { "id": "polynomial", "name": "Polynomial Representation & Addition", "keywords": ["polynomial"] }
       ]
