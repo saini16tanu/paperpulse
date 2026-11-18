@@ -23,11 +23,11 @@ const papers = [paper(2021, ['a', 'b']), paper(2022, ['a', 'c']), paper(2023, ['
 test('topic that appears every year ranks first', () => {
   const { ranked, k } = scoreTopics(papers, syllabus);
   assert.equal(ranked[0].id, 'a');
-  assert.equal(k, 2); // every paper has 2 topics
+  assert.equal(k, 1); // default K = half of 2 topics per paper
 });
 
 test('backtest uses only earlier years', () => {
-  const r = backtest(papers, syllabus, 2023);
+  const r = backtest(papers, syllabus, 2023, { k: 2 });
   assert.deepEqual(r.trainingYears, [2021, 2022]);
   // From 2021-22: a (2 years) is first; b and c both 1 year, c is more recent -> c second.
   assert.deepEqual(r.predicted.map((t) => t.id), ['a', 'c']);
@@ -55,4 +55,9 @@ test('marks are split between topics of one question', () => {
   const p = [{ year: 2021, questions: [{ text: 'x', marks: 10, unit: 1, topics: ['a', 'b'] }] }];
   const { ranked } = scoreTopics(p, syllabus);
   assert.equal(ranked.find((t) => t.id === 'a').marks, 5);
+});
+
+test('k is kept inside a safe range', () => {
+  assert.equal(scoreTopics(papers, syllabus, { k: 99 }).k, 3); // only 3 topics were ever asked
+  assert.equal(scoreTopics(papers, syllabus, { k: 0 }).k, 1);
 });

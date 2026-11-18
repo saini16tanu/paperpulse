@@ -1,7 +1,7 @@
 /**
  * Analysis routes (all for one university + subject)
  *   GET  /api/analysis/:university/:subjectCode/dashboard
- *   GET  /api/analysis/:university/:subjectCode/backtest?year=2024
+ *   GET  /api/analysis/:university/:subjectCode/backtest?year=2024&k=12   (k is optional)
  *   GET  /api/analysis/:university/:subjectCode/guide
  *   POST /api/analysis/:university/:subjectCode/guide/likely-questions   (needs API key)
  */
@@ -79,11 +79,15 @@ router.get('/:university/:subjectCode/backtest', async (req, res) => {
     throw new AppError(400, `${target} is the first year, so there are no earlier papers to learn from.`, 'Pick a later year.');
   }
 
+  // Optional: how many topics to predict. Empty = automatic default.
+  const options = req.query.k ? { k: Number(req.query.k) } : {};
+  if (options.k !== undefined && !(options.k >= 1)) throw new AppError(400, 'k must be a number of 1 or more.');
+
   res.json({
     hasSample,
     availableYears: years.slice(1), // years we can backtest
-    result: backtest(papers, syllabus, target),
-    trend: backtestAll(papers, syllabus),
+    result: backtest(papers, syllabus, target, options),
+    trend: backtestAll(papers, syllabus, options),
   });
 });
 

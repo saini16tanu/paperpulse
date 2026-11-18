@@ -8,8 +8,10 @@
  *   20%  marks      = topic marks / marks of the biggest topic
  *
  * HOW MANY topics we call "important" (K):
- *   K = average number of different topics in one paper.
- *   So if a paper usually covers 18 topics, we pick the top 18.
+ *   K = half of the average number of different topics in one paper.
+ *   A paper often touches 20+ topics. A short, focused list is more useful
+ *   to a student, and it is a harder, more honest test of the scoring.
+ *   The user can change K on the Backtest page.
  *
  * BACKTEST for year Y:
  *   1. Use only papers BEFORE year Y.
@@ -23,7 +25,7 @@ import { buildStats } from './analysis.js';
 const WEIGHTS = { frequency: 0.5, recency: 0.3, marks: 0.2 };
 
 /** Score every topic that appeared in the given papers. Highest score first. */
-export function scoreTopics(papers, syllabus) {
+export function scoreTopics(papers, syllabus, options = {}) {
   const stats = buildStats(papers, syllabus);
   const { years, topics } = stats;
   if (!years.length) return { ...stats, ranked: [], k: 0 };
@@ -44,11 +46,19 @@ export function scoreTopics(papers, syllabus) {
     // Highest score first. On a tie, more marks first, then by name, so the order is always the same.
     .sort((a, b) => b.score - a.score || b.marks - a.marks || a.name.localeCompare(b.name));
 
-  // K = average number of different topics per paper (year)
+  // Default K = half of the average number of different topics per paper (year)
   const perYear = years.map((y) => stats.topicsByYear[y].size);
-  const k = Math.max(1, Math.round(perYear.reduce((a, b) => a + b, 0) / years.length));
+  const avgTopics = perYear.reduce((a, b) => a + b, 0) / years.length;
+  const k = clampK(options.k ?? Math.round(avgTopics / 2), ranked.length);
 
-  return { ...stats, ranked, k };
+  return { ...stats, ranked, k, avgTopics: Math.round(avgTopics * 10) / 10 };
+}
+
+/** Keep K between 1 and the number of topics we can rank. */
+function clampK(k, max) {
+  const n = Math.round(Number(k));
+  if (!Number.isFinite(n)) return 1;
+  return Math.max(1, Math.min(n, Math.max(1, max)));
 }
 
 const pct = (n) => Math.round(n * 1000) / 10; // 0.8333 -> 83.3
@@ -57,7 +67,7 @@ const pct = (n) => Math.round(n * 1000) / 10; // 0.8333 -> 83.3
  * Backtest one target year.
  * Throws a plain Error with a clear message if backtesting is not possible.
  */
-export function backtest(papers, syllabus, targetYear) {
+export function backtest(papers, syllabus, targetYear, options = {}) {
   const target = Number(targetYear);
   const trainPapers = papers.filter((p) => p.year < target);
   const testPapers = papers.filter((p) => p.year === target);
@@ -65,7 +75,7 @@ export function backtest(papers, syllabus, targetYear) {
   if (!testPapers.length) throw new Error(`There is no paper for ${target}.`);
   if (!trainPapers.length) throw new Error(`There are no papers before ${target}, so nothing can be used to predict it.`);
 
-  const model = scoreTopics(trainPapers, syllabus);
+  const model = scoreTopics(trainPapers, syllabus, options);
   const predicted = model.ranked.slice(0, model.k);
   const predictedIds = new Set(predicted.map((t) => t.id));
 
@@ -96,6 +106,7 @@ export function backtest(papers, syllabus, targetYear) {
     targetYear: target,
     trainingYears: model.years,
     k: model.k,
+    maxK: model.ranked.length,
     precision: pct(precision),
     recall: pct(recall),
     f1: pct(f1),
@@ -112,11 +123,11 @@ export function backtest(papers, syllabus, targetYear) {
 }
 
 /** Backtest every year that has at least one earlier year. Used for the trend chart. */
-export function backtestAll(papers, syllabus) {
+export function backtestAll(papers, syllabus, options = {}) {
   const years = [...new Set(papers.map((p) => p.year))].sort((a, b) => a - b);
   return years.slice(1).map((y) => {
-    const r = backtest(papers, syllabus, y);
-    return { year: y, precision: r.precision, recall: r.recall, f1: r.f1, baselinePrecision: r.baselinePrecision };
+    const r = backtest(papers, syllabus, y, options);
+    return { year: y, k: r.k, precision: r.precision, recall: r.recall, f1: r.f1, baselinePrecision: r.baselinePrecision };
   });
 }
 
