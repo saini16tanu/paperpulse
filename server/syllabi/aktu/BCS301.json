@@ -1,0 +1,76 @@
+{
+  "university": "AKTU",
+  "subjectCode": "BCS301",
+  "subjectName": "Data Structures",
+  "note": "Topic list prepared from the AKTU BCS301 syllabus outline. Please check it against the latest official syllabus.",
+  "units": [
+    {
+      "unit": 1,
+      "title": "Introduction, Arrays and Linked Lists",
+      "topics": [
+        { "id": "complexity", "name": "Time & Space Complexity", "keywords": ["time complexity", "space complexity", "efficiency of algorithm", "analysis of algorithm", "time-space trade", "time space trade"] },
+        { "id": "asymptotic", "name": "Asymptotic Notations", "keywords": ["asymptotic", "big o", "big-o", "omega", "theta notation"] },
+        { "id": "adt", "name": "Abstract Data Types", "keywords": ["abstract data type", "adt", "data structure classification", "linear and non-linear", "linear and non linear", "primitive and non-primitive"] },
+        { "id": "array-address", "name": "Array Address Calculation (Row/Column Major)", "keywords": ["row major", "column major", "row-major", "column-major", "base address", "address of element", "index formula"] },
+        { "id": "sparse-matrix", "name": "Sparse Matrices", "keywords": ["sparse matrix", "sparse matrices", "triplet"] },
+        { "id": "singly-linked-list", "name": "Singly Linked List", "keywords": ["singly linked list", "single linked list", "linked list", "insert a node", "delete a node", "reverse a linked list"] },
+        { "id": "doubly-circular-list", "name": "Doubly & Circular Linked Lists", "keywords": ["doubly linked", "circular linked", "circular list", "two way list", "header linked"] },
+        { "id": "polynomial", "name": "Polynomial Representation & Addition", "keywords": ["polynomial"] }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Stacks, Recursion and Queues",
+      "topics": [
+        { "id": "stack-ops", "name": "Stack Operations & Implementation", "keywords": ["stack", "push", "pop", "overflow", "underflow"] },
+        { "id": "infix-postfix", "name": "Infix to Postfix/Prefix Conversion", "keywords": ["infix", "postfix", "prefix", "polish notation", "reverse polish"] },
+        { "id": "postfix-eval", "name": "Postfix Expression Evaluation", "keywords": ["evaluate the postfix", "evaluation of postfix", "evaluate postfix", "postfix evaluation", "evaluate the following postfix"] },
+        { "id": "recursion", "name": "Recursion & Tail Recursion", "keywords": ["recursion", "recursive", "tail recursion", "removal of recursion", "fibonacci", "factorial"] },
+        { "id": "tower-of-hanoi", "name": "Tower of Hanoi", "keywords": ["tower of hanoi", "towers of hanoi", "hanoi"] },
+        { "id": "queue-ops", "name": "Queue Operations & Implementation", "keywords": ["queue", "enqueue", "dequeue operation", "front and rear"] },
+        { "id": "circular-queue", "name": "Circular Queue", "keywords": ["circular queue"] },
+        { "id": "deque-priority", "name": "Deque & Priority Queue", "keywords": ["deque", "double ended queue", "double-ended queue", "priority queue"] }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Searching, Hashing and Sorting",
+      "topics": [
+        { "id": "linear-binary-search", "name": "Linear & Binary Search", "keywords": ["binary search", "linear search", "sequential search", "index sequential", "indexed sequential"] },
+        { "id": "hashing", "name": "Hashing & Hash Functions", "keywords": ["hashing", "hash function", "hash table", "division method", "mid square", "folding method"] },
+        { "id": "collision", "name": "Collision Resolution Techniques", "keywords": ["collision", "linear probing", "quadratic probing", "double hashing", "chaining", "open addressing"] },
+        { "id": "basic-sorts", "name": "Bubble, Selection & Insertion Sort", "keywords": ["bubble sort", "selection sort", "insertion sort"] },
+        { "id": "quick-sort", "name": "Quick Sort", "keywords": ["quick sort", "quicksort", "pivot"] },
+        { "id": "merge-sort", "name": "Merge Sort", "keywords": ["merge sort", "mergesort", "two way merge"] },
+        { "id": "heap-sort", "name": "Heap Sort", "keywords": ["heap sort", "heapsort"] },
+        { "id": "radix-sort", "name": "Radix Sort", "keywords": ["radix sort", "bucket sort", "radix"] }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Graphs",
+      "topics": [
+        { "id": "graph-representation", "name": "Graph Terminology & Representation", "keywords": ["adjacency matrix", "adjacency list", "adjacency multilist", "representation of graph", "graph terminology", "degree of vertex", "directed graph", "undirected graph"] },
+        { "id": "bfs-dfs", "name": "Graph Traversal (BFS & DFS)", "keywords": ["bfs", "dfs", "breadth first", "depth first", "graph traversal", "traverse the graph"] },
+        { "id": "mst", "name": "Minimum Spanning Tree (Prim's & Kruskal's)", "keywords": ["spanning tree", "prim", "kruskal", "mst"] },
+        { "id": "shortest-path", "name": "Shortest Path (Dijkstra)", "keywords": ["dijkstra", "shortest path", "single source"] },
+        { "id": "warshall", "name": "Transitive Closure (Warshall)", "keywords": ["warshall", "transitive closure", "floyd", "all pair"] }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Trees",
+      "topics": [
+        { "id": "tree-basics", "name": "Binary Tree Basics & Representation", "keywords": ["binary tree", "complete binary tree", "extended binary tree", "full binary tree", "strictly binary", "tree terminology", "height of tree"] },
+        { "id": "tree-traversal", "name": "Tree Traversals", "keywords": ["inorder", "preorder", "postorder", "in-order", "pre-order", "post-order", "tree traversal"] },
+        { "id": "tree-construction", "name": "Construct Tree from Traversals", "keywords": ["construct the binary tree", "construct a binary tree", "draw the binary tree", "from the following traversal", "given inorder"] },
+        { "id": "bst", "name": "Binary Search Tree", "keywords": ["binary search tree", "bst"] },
+        { "id": "threaded-tree", "name": "Threaded Binary Tree", "keywords": ["threaded binary", "threaded tree"] },
+        { "id": "huffman", "name": "Huffman Coding", "keywords": ["huffman"] },
+        { "id": "avl", "name": "AVL Tree", "keywords": ["avl", "height balanced", "balance factor", "rotation"] },
+        { "id": "b-tree", "name": "B-Tree", "keywords": ["b-tree", "b tree", "btree", "b+ tree", "m-way", "multiway search"] },
+        { "id": "binary-heap", "name": "Binary Heap", "keywords": ["binary heap", "max heap", "min heap", "heapify"] }
+      ]
+    }
+  ]
+}
